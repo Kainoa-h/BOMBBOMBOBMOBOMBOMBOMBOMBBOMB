@@ -1,7 +1,7 @@
 impl Solution {
     pub fn resulting_string(s: String) -> String {
         let bytes = s.as_bytes();
-        let mut stack = Vec::<u8>::new();
+        let mut stack = Vec::<u8>::with_capacity(bytes.len());
 
         for &b in bytes {
             if let Some(&last) = stack.last() {
@@ -14,7 +14,12 @@ impl Solution {
             stack.push(b);
         }
 
-        unsafe { String::from_utf8_unchecked(stack) }
+        let mut buffer = s.into_bytes();
+        buffer.truncate(stack.len());
+        for (new, old) in stack.into_iter().zip(buffer.iter_mut()) {
+            *old = new;
+        }
+        unsafe { String::from_utf8_unchecked(buffer) }
     }
 }
 
