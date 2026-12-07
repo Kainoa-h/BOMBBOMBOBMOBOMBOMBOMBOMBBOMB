@@ -20,6 +20,8 @@ impl Solution {
         for idx in 1..bytes.len() - 1 {
             if bytes[idx] == b'.' && bytes[idx - 1] == b'H' && bytes[idx + 1] == b'H' {
                 bytes[idx] = b'F';
+                bytes[idx+1] = b'E';
+                bytes[idx-1] = b'E';
                 food += 1;
             }
         }
