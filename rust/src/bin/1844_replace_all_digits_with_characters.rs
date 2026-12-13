@@ -1,10 +1,11 @@
 impl Solution {
-    pub fn replace_digits(s: String) -> String {
-        let mut bytes = s.into_bytes();
-        for chunk in bytes.chunks_exact_mut(2) {
-            chunk[1] = chunk[0] + (chunk[1] - b'0');
+    pub fn replace_digits(mut s: String) -> String {
+        unsafe {
+            for chunk in s.as_bytes_mut().chunks_exact_mut(2) {
+                chunk[1] = chunk[0] + (chunk[1] - b'0');
+            }
         }
-        unsafe { String::from_utf8_unchecked(bytes) }
+        s
     }
 }
 
