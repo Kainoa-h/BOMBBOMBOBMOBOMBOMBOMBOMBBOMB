@@ -1,27 +1,20 @@
 impl Solution {
     pub fn longest_subarray(nums: Vec<i32>) -> i32 {
-        let mut dp = vec![[1, 1]];
-        for (i, &now) in nums.iter().enumerate().skip(1) {
-            let [mut actual_count, mut dp_count] = dp.last().unwrap().to_owned();
-            if nums[i - 1] <= now {
-                actual_count += 1;
-                dp_count += 1;
-            } else {
-                if i + 1 < nums.len() {
-                    if nums[i + 1] >= nums[i - 1] {
-                        dp_count = actual_count;
-                    } else {
-                        dp_count = 1;
-                    }
-                } else {
-                    dp_count = actual_count;
-                }
-                actual_count = 1;
+        let mut iter = nums.chunk_by(|a, b| a <= b);
+        let mut prev_chunk = iter.next().unwrap();
+        let mut longest = prev_chunk.len();
+        for chunk in iter {
+            if (prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0])
+                || (chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1])
+            {
+                longest = longest.max(prev_chunk.len() + chunk.len());
             }
-
-            dp.push([actual_count, dp_count]);
+            else {
+                longest = longest.max(prev_chunk.len() + 1).max(chunk.len() + 1);
+            }
+            prev_chunk = chunk;
         }
-        dp.iter().map(|x| x[0].max(x[1])).max().unwrap_or(0)
+        longest as i32
     }
 }
 
