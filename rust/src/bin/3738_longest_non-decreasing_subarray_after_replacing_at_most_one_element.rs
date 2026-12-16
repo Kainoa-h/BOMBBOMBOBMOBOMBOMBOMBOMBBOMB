@@ -4,14 +4,15 @@ impl Solution {
         let mut prev_chunk = iter.next().unwrap();
         let mut longest = prev_chunk.len();
         for chunk in iter {
-            if (prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0])
+            let candidate = if (prev_chunk.len() > 1
+                && prev_chunk[prev_chunk.len() - 2] <= chunk[0])
                 || (chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1])
             {
-                longest = longest.max(prev_chunk.len() + chunk.len());
-            }
-            else {
-                longest = longest.max(prev_chunk.len() + 1).max(chunk.len() + 1);
-            }
+                prev_chunk.len() + chunk.len()
+            } else {
+                prev_chunk.len().max(chunk.len()) + 1
+            };
+            longest = longest.max(candidate);
             prev_chunk = chunk;
         }
         longest as i32
