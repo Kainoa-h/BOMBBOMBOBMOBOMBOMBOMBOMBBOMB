@@ -4,10 +4,11 @@ impl Solution {
         let mut prev_chunk = iter.next().unwrap();
         let mut longest = prev_chunk.len();
         for chunk in iter {
-            let candidate = if (prev_chunk.len() > 1
-                && prev_chunk[prev_chunk.len() - 2] <= chunk[0])
-                || (chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1])
-            {
+            let replace_left_end =
+                prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0];
+            let replace_right_start =
+                chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1];
+            let candidate = if replace_left_end || replace_right_start {
                 prev_chunk.len() + chunk.len()
             } else {
                 prev_chunk.len().max(chunk.len()) + 1
