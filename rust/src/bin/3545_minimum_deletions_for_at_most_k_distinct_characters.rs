@@ -4,8 +4,8 @@ impl Solution {
             acc[(c - b'a') as usize] += 1;
             acc
         });
-        counts.sort_unstable_by_key(|&x|std::cmp::Reverse(x));
-        counts[k as usize..].iter().sum()
+        counts.sort_unstable();
+        counts.iter().rev().skip(k as usize).sum()
     }
 }
 
